@@ -77,8 +77,8 @@ footer{background:#142f50;color:#fff;margin-top:55px;padding:28px 0}.foot{displa
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 // فقط URL پروژه و کلید عمومی anon/publishable را وارد کنید. service_role هرگز نباید در مرورگر قرار بگیرد.
-const SUPABASE_URL='PASTE_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='PASTE_SUPABASE_ANON_OR_PUBLISHABLE_KEY';
+const SUPABASE_URL='https://mfvnyaeawfbzzfoqjfgm.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_4LiH_pcsP3ghfbbvNCaTxA_Z0oulf_6';
 const configured=!SUPABASE_URL.startsWith('PASTE_')&&!SUPABASE_ANON_KEY.startsWith('PASTE_');
 const sb=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);let authMode='register';
