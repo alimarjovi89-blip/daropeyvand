@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087e72"><title>داروپیوند | DaroPeyvand</title>
+<style>
+:root{--t:#087e72;--navy:#172c49;--bg:#f4f7fa;--line:#e2eaf0;--muted:#6b7c8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#263b52;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.wrap{width:min(1150px,92%);margin:auto}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:22px;font-weight:bold}.logo{background:var(--t);color:white;border-radius:15px;width:44px;height:44px;display:grid;place-items:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:9px 15px;font-weight:bold}.primary{background:var(--t);color:white}.secondary{background:var(--navy);color:white}.light{background:white;border:1px solid var(--line);color:var(--navy)}
+.hero{padding:45px 0;background:linear-gradient(120deg,#e4f4f1,#f8fbfd 65%,#e8eff7)}.hero h1{font-size:clamp(26px,4vw,42px);color:var(--navy);line-height:1.5;margin:0}.hero p{color:#5b7085;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px auto}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 8px 24px #18334b0a}.card h3{margin:0 0 6px;color:var(--navy)}.muted{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;color:var(--t);background:#e8f6f3;border-radius:20px;padding:3px 9px}
+section{margin:28px auto}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field{display:grid;gap:4px}.field label{font-size:12px;color:#53677a}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfdff;font:inherit}
+.hidden{display:none!important}.notice{background:#fff8e7;color:#78591a;padding:12px;border-radius:12px;font-size:12px;margin:12px 0}.success{background:#e9f7f1;color:#176b4e;padding:10px;border-radius:10px}.danger{background:#fff0ed;color:#a33d2c;padding:10px;border-radius:10px}
+footer{margin-top:40px;background:var(--navy);color:white;padding:25px 0;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}nav{height:auto;padding:10px 0}.hero{padding:30px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><div class="brand"><span class="logo">د</span><span>داروپیوند<small style="display:block;font-size:10px;color:#718399;font-weight:normal">شبکه همکاری داروخانه‌ها</small></span></div><div class="row"><button class="light" id="loginBtn">ورود</button><button class="primary" id="registerBtn">ثبت‌نام داروخانه</button></div></nav></div></header>
+<main class="wrap">
+<section class="hero"><span class="tag">نسخه آغازین · استان اصفهان</span><h1>ارتباط هوشمند، همکاری مطمئن</h1><p>بستر تخصصی مدیریت اطلاعات موجودی مازاد و نیاز داروخانه‌ها، با عضویت تأییدشده و حفظ محرمانگی هویت اعضا.</p><button class="primary" id="heroRegister">درخواست عضویت</button></section>
+<section id="auth" class="panel hidden"><div class="row"><h2 id="authTitle">ثبت‌نام داروخانه</h2><button class="light" id="closeAuth">بستن</button></div><form id="authForm"><div id="registerFields" class="fields"><div class="field"><label>نام داروخانه</label><input name="pharmacy_name" required></div><div class="field"><label>شهر</label><input name="city" value="اصفهان" required></div><div class="field"><label>شماره مجوز</label><input name="license_number" required></div><div class="field"><label>مسئول فنی</label><input name="responsible_pharmacist" required></div><div class="field"><label>تلفن سازمانی</label><input name="business_phone" required></div></div><div class="field"><label>ایمیل</label><input name="email" type="email" required></div><div class="field"><label>رمز عبور (حداقل ۸ نویسه)</label><input name="password" type="password" minlength="8" required></div><button class="primary" type="submit">ادامه</button></form><p id="authMsg" class="muted"></p></section>
+<section id="app" class="hidden"><div class="row"><h2 id="welcome">پنل داروخانه</h2><button class="light" id="logoutBtn">خروج</button></div><div id="statusBox" class="notice"></div><div id="memberArea" class="hidden"><div class="panel"><h3>ثبت اطلاعات برای بررسی سامانه</h3><p class="muted">این فرم فقط اطلاعات را برای بررسی و تطبیق ثبت می‌کند؛ ثبت آگهی مجوز معامله یا انتقال دارو نیست.</p><form id="listingForm"><div class="fields"><div class="field"><label>نوع ثبت</label><select name="kind"><option value="offer">اعلام موجودی مازاد</option><option value="urgent_request">درخواست فوری</option></select></div><div class="field"><label>نام دارو</label><input name="medicine_name" required></div><div class="field"><label>نام ژنریک</label><input name="generic_name"></div><div class="field"><label>شکل دارویی</label><input name="dosage_form"></div><div class="field"><label>دوز / قدرت</label><input name="strength"></div><div class="field"><label>مقدار</label><input name="quantity" type="number" min="0.01" step="0.01" required></div><div class="field"><label>واحد</label><input name="unit" placeholder="بسته، عدد..." required></div><div class="field"><label>تاریخ انقضا (در صورت وجود)</label><input name="expiry_date" type="date"></div></div><div class="field"><label>توضیحات غیرمحرمانه</label><textarea name="description" rows="3"></textarea></div><button class="primary">ثبت برای بررسی</button></form></div><div class="panel" style="margin-top:15px"><h3>آگهی‌های قابل مشاهده</h3><div id="listings" class="muted">برای مشاهده، اتصال پایگاه داده لازم است.</div></div></div></section>
+<section><h2>امکانات داروپیوند</h2><div class="grid"><div class="card"><h3>آفرهای ویژه</h3><p class="muted">نمایش کنترل‌شده پیشنهادهای ثبت‌شده و تأیید اولیه‌شده.</p></div><div class="card"><h3>درخواست‌های فوری</h3><p class="muted">ثبت نیاز و اولویت‌بندی برای بررسی مدیر سامانه.</p></div><div class="card"><h3>پنل مدیریت</h3><p class="muted">تأیید عضویت، نظارت، گزارش و ثبت سوابق دسترسی.</p></div></div></section>
+<div class="notice">مهم: این بسته نسخه شروع فنی است. قبل از استفاده واقعی، مقررات جاری سازمان غذا و دارو، مجوزهای لازم و فرایند رسمی رهگیری و انتقال باید توسط مراجع ذی‌صلاح تأیید شود. تا آن زمان، عملیات تبادل واقعی در سامانه فعال نیست.</div>
+</main><footer><div class="wrap">داروپیوند | DaroPeyvand — ارتباط هوشمند، همکاری مطمئن</div></footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+// Paste only the Project URL and anon/publishable key from Supabase.
+// Never put the service_role key in this file.
+const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_OR_PUBLISHABLE_KEY';
+const configured = !SUPABASE_URL.startsWith('PASTE_') && !SUPABASE_ANON_KEY.startsWith('PASTE_');
+const supabase = configured ? createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+let mode='register';
+function showAuth(m){mode=m;$('auth').classList.remove('hidden');$('authTitle').textContent=m==='register'?'ثبت‌نام داروخانه':'ورود اعضا';$('registerFields').classList.toggle('hidden',m!=='register');$('authMsg').textContent=configured?'':'برای فعال‌سازی، ابتدا URL و کلید عمومی Supabase را در فایل وارد کنید.'}
+$('registerBtn').onclick=$('heroRegister').onclick=()=>showAuth('register');$('loginBtn').onclick=()=>showAuth('login');$('closeAuth').onclick=()=>$('auth').classList.add('hidden');
+$('authForm').onsubmit=async e=>{e.preventDefault();if(!supabase){$('authMsg').textContent='اتصال Supabase هنوز تنظیم نشده است.';return}
+const f=new FormData(e.target),email=f.get('email'),password=f.get('password');
+try{const {data,error}=await supabase.auth.signUp({email,password});if(error)throw error;
+if(mode==='register'&&data.user){const row={id:data.user.id,pharmacy_name:f.get('pharmacy_name'),province:'اصفهان',city:f.get('city'),license_number:f.get('license_number'),responsible_pharmacist:f.get('responsible_pharmacist'),business_phone:f.get('business_phone'),status:'pending'};const {error:pe}=await supabase.from('pharmacies').insert(row);if(pe)throw pe}
+$('authMsg').textContent='درخواست ثبت شد. در صورت نیاز ایمیل خود را تأیید کنید؛ عضویت پس از بررسی مدیر فعال می‌شود.';await refresh()}catch(err){$('authMsg').textContent='خطا: '+err.message}};
+async function refresh(){if(!supabase)return;const {data:{session}}=await supabase.auth.getSession();if(!session){$('app').classList.add('hidden');return}
+$('app').classList.remove('hidden');$('auth').classList.add('hidden');const {data:p,error}=await supabase.from('pharmacies').select('pharmacy_name,status').eq('id',session.user.id).maybeSingle();
+if(error){$('statusBox').textContent='خطا در دریافت وضعیت حساب: '+error.message;return}
+if(!p){$('statusBox').textContent='برای این حساب پرونده داروخانه ثبت نشده است.';return}
+$('welcome').textContent='پنل '+p.pharmacy_name;$('statusBox').textContent=p.status==='approved'?'عضویت شما تأیید شده است.':p.status==='pending'?'درخواست عضویت شما در انتظار بررسی مدیر است.':'وضعیت عضویت: '+p.status;$('memberArea').classList.toggle('hidden',p.status!=='approved');
+if(p.status==='approved'){const {data,error:le}=await supabase.from('member_listings').select('*').order('created_at',{ascending:false}).limit(30);$('listings').textContent=le?'خطا در دریافت اطلاعات':(data||[]).map(x=>`${x.kind==='offer'?'آفر':'درخواست'} — ${x.medicine_name} — ${x.quantity} ${x.unit} — شناسه ${x.id.slice(0,8)}`).join('\\n')||'هنوز موردی ثبت نشده است.'}}
+$('listingForm').onsubmit=async e=>{e.preventDefault();if(!supabase)return;const {data:{user}}=await supabase.auth.getUser();const f=new FormData(e.target);const row={pharmacy_id:user.id,kind:f.get('kind'),medicine_name:f.get('medicine_name'),generic_name:f.get('generic_name')||null,dosage_form:f.get('dosage_form')||null,strength:f.get('strength')||null,quantity:Number(f.get('quantity')),unit:f.get('unit'),expiry_date:f.get('expiry_date')||null,description:f.get('description')||null};const {error}=await supabase.from('listings').insert(row);alert(error?'ثبت ناموفق: '+error.message:'اطلاعات برای بررسی ثبت شد.');if(!error){e.target.reset();refresh()}};
+$('logoutBtn').onclick=async()=>{await supabase?.auth.signOut();refresh()};
+if(supabase){supabase.auth.onAuthStateChange(()=>refresh());refresh()}else{$('statusBox')?.remove()}
+</script></body></html>
